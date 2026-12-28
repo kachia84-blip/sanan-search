@@ -1,9 +1,9 @@
-// 산안법 검색기: 한 번 연 뒤에는 인터넷이 없어도 열리게 (앱 파일 하나 + 아이콘만 저장)
+// 산안법 검색기: 한 번 연 뒤에는 인터넷이 없어도 열리게 (앱 파일 + 별표 글·질의회시 + 아이콘 저장)
 // 2026-11-27: 저장본이 있으면 그것부터 바로 연다. 새 판은 뒤에서 받아 두고, 바뀌었으면 화면에 알린다(다음에 열 때 반영).
 // 예전에는 늘 서버에서 새 판(3MB)부터 받느라, 하루 두 번 갱신될 때마다 첫 화면이 최대 8초 늦었다.
 const C = "sanan-v5", PAGE = "./";   // 이름을 바꾸면 저장본이 지워져 모두 처음부터 다시 받는다
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(C).then(c => c.addAll([PAGE, "manifest.json", "icon-192.png", "icon-512.png"])).catch(() => {}));
+  e.waitUntil(caches.open(C).then(c => c.addAll([PAGE, "annex.json", "expc.json", "manifest.json", "icon-192.png", "icon-512.png"])).catch(() => {}));
   self.skipWaiting();
 });
 self.addEventListener("activate", e => {
